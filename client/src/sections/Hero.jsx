@@ -1,11 +1,30 @@
 import { PROFILE } from '../data/profile';
 import { PROJECTS } from '../data/projects';
+import GradientASCII from '../components/GradientASCII';
 import { ArrowUpRightIcon, MailIcon } from '../components/Icons';
 import './Hero.css';
 
 export function Hero() {
   return (
     <section id="top" className="hero" aria-labelledby="hero-heading">
+      <div className="hero-ascii-backdrop" aria-hidden="true">
+        <GradientASCII
+          colors={['#1B4DFF', '#6B8CFF', '#DCE5FF', '#F5F4F0']}
+          shape="rise"
+          characters=" =+xX0S8#@"
+          cellSize={18}
+          density={0.78}
+          glyphOpacity={0.28}
+          gradientOpacity={0.34}
+          glow={0.1}
+          speed={0.65}
+          grain={0.04}
+          variation={3}
+          lightMode
+          fontFamily='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+        />
+      </div>
+
       <div className="hero-grid">
         <div className="hero-copy">
           <h1 id="hero-heading" className="hero-title">

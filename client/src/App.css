@@ -31,6 +31,15 @@
   padding: 0 24px 72px;
 }
 
+.loop-band {
+  padding: 18px 0 4px;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.portfolio-loop-text {
+  font-family: var(--font-display);
+}
+
 .section-block {
   padding: 60px 0 0;
 }
