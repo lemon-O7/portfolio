@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soren Lindqvist — Design Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Soren Lindqvist</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#projects" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Projects</a>
+          <a href="#skills" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Skills</a>
+          <a href="#experience" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Experience</a>
+          <a href="#achievements" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Achievements</a>
+          <a href="#contact" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="#contact"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+          >
+            <span class="font-label text-label-md" data-design-text-token="label-md">Get in touch</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Hero Section -->
+      <section id="hero" class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+
+            <!-- Primary Focal Point: Statement + Action -->
+            <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+              <!-- COMPONENT: chip-with-icon -->
+              <span
+                data-component-id="chip-with-icon"
+                data-component-type="chip"
+                data-component-variant="with-icon"
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant"
+              >
+                <span class="material-symbols-outlined text-label-md text-light-primary dark:text-dark-primary" aria-hidden="true">radio_button_checked</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Available for Q1 2027 roles</span>
+              </span>
+
+              <!-- COMPONENT: typography-display -->
+              <h1
+                data-component-id="typography-display"
+                data-component-type="typography"
+                data-component-variant="display"
+                data-design-text-token="display-lg"
+                class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance"
+              >Interfaces engineered for clarity, speed, and restraint.</h1>
+
+              <!-- COMPONENT: typography-body -->
+              <p
+                data-component-id="typography-body"
+                data-component-type="typography"
+                data-component-variant="body"
+                data-design-text-token="body-lg"
+                class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty"
+              >I am Soren Lindqvist, a design engineer in Seattle building high-contrast developer tools, accessible design systems, and low-latency web interfaces.</p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <a
+                  href="#projects"
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+                >
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore selected work</span>
+                </a>
+
+                <!-- COMPONENT: button-with-icon -->
+                <button
+                  id="hero-copy-email"
+                  data-component-id="button-with-icon"
+                  data-component-type="button"
+                  data-component-variant="with-icon"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                  <span id="hero-copy-label" class="font-label text-label-lg" data-design-text-token="label-lg">Copy email address</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Secondary Architectural Proof Block (Midnight Blue Undertone) -->
+            <aside class="lg:col-span-4 rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+                <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Practice Summary</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">SEA / PST</span>
+              </div>
+
+              <div class="grid grid-cols-3 lg:grid-cols-1 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">6+ yrs</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Shipping production web apps</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Design systems &amp; UI libraries</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">42ms</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Median p95 interaction latency</span>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Projects Section -->
+      <section id="projects" class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Selected Work</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Projects built to hold up under load.</h2>
+            </div>
+
+            <!-- Interactive Filter Chips -->
+            <div role="group" aria-label="Filter projects by discipline" class="flex flex-wrap items-center gap-gutter-sm">
+              <button
+                type="button"
+                data-filter="all"
+                data-component-id="chip-filter-selected"
+                data-component-type="chip"
+                data-component-variant="filter"
+                aria-pressed="true"
+                class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-surface dark:text-dark-on-surface border border-light-primary dark:border-dark-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+              >
+                <span class="font-label text-label-md" data-design-text-token="label-md">All work</span>
+              </button>
+              <button
+                type="button"
+                data-filter="systems"
+                data-component-id="chip-action"
+                data-component-type="chip"
+                data-component-variant="filter"
+                aria-pressed="false"
+                class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+              >
+                <span class="font-label text-label-md" data-design-text-token="label-md">Design Systems</span>
+              </button>
+              <button
+                type="button"
+                data-filter="devtools"
+                data-component-id="chip-action"
+                data-component-type="chip"
+                data-component-variant="filter"
+                aria-pressed="false"
+                class="project-filter-btn inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant hover:border-light-primary dark:hover:border-dark-primary hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+              >
+                <span class="font-label text-label-md" data-design-text-token="label-md">Developer Tools</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Featured Lead Project -->
+          <article
+            data-category="devtools"
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="project-card grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg p-gutter-lg rounded-md bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant items-center"
+          >
+            <div class="lg:col-span-7 overflow-hidden rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img
+                src="../../images/project_telemetry.jpg"
+                alt="Vektor Telemetry dark monochrome waveform and observability interface"
+                class="w-full aspect-video object-cover"
+              >
+            </div>
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">2025 · Lead Case Study</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">-42% Triage Time</span>
+                </div>
+                <h3 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Vektor Telemetry</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Rebuilt an enterprise observability workspace around keyboard-first filtering and high-contrast monochrome trace graphs, cutting incident triage time by 42%.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-sm">TypeScript</span>
+                <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-sm">Canvas 2D</span>
+                <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="label-sm">Design System</span>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm">
+                  <span data-design-text-token="label-md">Request walkthrough</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </footer>
+            </div>
+          </article>
+
+          <!-- Secondary Project Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article
+              data-category="systems"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="project-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+            >
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <img
+                    src="../../images/project_monogrid.jpg"
+                    alt="MonoGrid architectural dark monolithic grid slabs"
+                    class="w-full aspect-video object-cover"
+                  >
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">2024 · Open Source</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">1,420 Stars</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">MonoGrid Layout Engine</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Zero-runtime CSS subgrid primitives and responsive token scales adopted across 1,400+ production repositories.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CSS Subgrid · Tokens</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">
+                  <span data-design-text-token="label-md">Inspect spec</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </footer>
+            </article>
+
+            <article
+              data-category="devtools"
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="project-card h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+            >
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                  <img
+                    src="../../images/project_cipher.jpg"
+                    alt="CipherVault dark hardware security key on matte slate"
+                    class="w-full aspect-video object-cover"
+                  >
+                </div>
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">2024 · Security UI</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">99.98% Uptime</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">CipherVault Key Console</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Hardware-key rotation and audit log console designed for zero-ambiguity cryptographic operations and strict WCAG AAA legibility.
+                </p>
+              </div>
+              <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">WebAuthn · React</span>
+                <a href="#contact" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">
+                  <span data-design-text-token="label-md">Inspect spec</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Skills Section -->
+      <section id="skills" class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Capabilities</span>
+              <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Skills shaped by production constraints.</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Bridging visual hierarchy and front-end architecture so design intent survives implementation intact.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+              <!-- COMPONENT: card-elevated -->
+              <article
+                data-component-id="card-elevated"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+              >
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">grid_view</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Design Systems</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Token governance, accessible primitives, and cross-platform component kits.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Figma Tokens · WCAG AA · Storybook</span>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article
+                data-component-id="card-elevated"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+              >
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Frontend Architecture</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Type-safe state machines, semantic HTML, and zero-jank layout engineering.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">TypeScript · React · CSS Grid</span>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article
+                data-component-id="card-elevated"
+                data-component-type="card"
+                data-component-variant="elevated"
+                class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+              >
+                <div class="flex flex-col gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">speed</span>
+                  <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Performance &amp; QA</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Rendering budgets, automated visual regression, and runtime profiling.</p>
+                </div>
+                <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Playwright · Lighthouse · Vite</span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Experience Section -->
+      <section id="experience" class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Experience</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-md">Where I have shipped.</h2>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="md:col-span-3">
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">2024 — PRESENT</span>
+              </div>
+              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Staff Design Engineer</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Vektor Cloud · Seattle</span>
+              </div>
+              <p class="md:col-span-5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Architected the core telemetry UI and unified 4 product surfaces under one accessible dark-first token library.
+              </p>
+            </article>
+
+            <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="md:col-span-3">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">2021 — 2024</span>
+              </div>
+              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Senior Frontend Engineer</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Northstar Security · Remote</span>
+              </div>
+              <p class="md:col-span-5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Led the CipherVault key management console, reducing onboarding drop-off by 31% while enforcing strict keyboard navigation.
+              </p>
+            </article>
+
+            <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-baseline">
+              <div class="md:col-span-3">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">2019 — 2021</span>
+              </div>
+              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">UI Engineer</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Kestrel Studio · Portland</span>
+              </div>
+              <p class="md:col-span-5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Built editorial web flagships and interactive data visualizations for developer-focused Series A and B startups.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Achievements Section -->
+      <section id="achievements" class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-section-sm md:py-section flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Achievements</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-md">Recognition &amp; milestones.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">workspace_premium</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2025</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Awwwards Site of the Day</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Awarded for Vektor Telemetry interactive product launch and monochrome motion system.</p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">star</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2024</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">1,420+ GitHub Stars</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">MonoGrid Layout Engine ranked top-10 CSS utility releases in its launch quarter.</p>
+              </div>
+            </article>
+
+            <article class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">mic</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">2023</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Clarity Systems Speaker</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Presented on automated WCAG contrast verification in dark-mode token pipelines.</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. Contact Section -->
+      <section id="contact" class="py-section-sm md:py-section">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin">
+          <div class="rounded-lg bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-label text-label-md uppercase text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Contact</span>
+                <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-md">Let us build something deliberate.</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Open to senior design engineering roles, design system audits, and select product collaborations.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">soren@lindqvist.dev</span>
+                  <button
+                    id="contact-copy-email"
+                    type="button"
+                    class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-sm"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                    <span id="contact-copy-label">Copy</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-md">
+                  <a href="#contact" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">GitHub</a>
+                  <a href="#contact" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">LinkedIn</a>
+                  <a href="#contact" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Read.cv</a>
+                </div>
+              </div>
+            </div>
+
+            <form id="contact-form" class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <!-- COMPONENT: input-field-text -->
+                <label
+                  data-component-id="input-field-text"
+                  data-component-type="input-field"
+                  data-component-variant="text"
+                  class="flex flex-col gap-gutter-xs w-full"
+                >
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Your name</span>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    placeholder="Elena Vance"
+                    class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-dark-primary font-body text-body-md"
+                  >
+                </label>
+
+                <!-- COMPONENT: input-field-icon -->
+                <label
+                  data-component-id="input-field-icon"
+                  data-component-type="input-field"
+                  data-component-variant="with-icon"
+                  class="flex flex-col gap-gutter-xs w-full"
+                >
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Work email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      placeholder="elena@studio.co"
+                      inputmode="email"
+                      class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-dark-primary font-body text-body-md"
+                    >
+                  </div>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Project brief</span>
+                <textarea
+                  id="contact-message"
+                  rows="4"
+                  required
+                  placeholder="Share scope, timeline, or role details..."
+                  class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline border border-light-outline-variant dark:border-dark-outline-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-dark-primary font-body text-body-md"
+                ></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <button
+                  type="submit"
+                  data-component-id="button-primary"
+                  data-component-type="button"
+                  data-component-variant="primary"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-sm bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface hover:bg-light-primary dark:hover:bg-dark-primary dark:hover:text-dark-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary"
+                >
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Send message</span>
+                </button>
+                <span id="contact-status" role="status" class="font-label text-label-md text-light-primary dark:text-dark-primary" hidden>Message queued — thank you.</span>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">© 2026 Soren Lindqvist · Obsidian Mono</span>
+        <a href="#hero" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">Back to top</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const email = 'soren@lindqvist.dev';
+
+      function wireCopy(btnId, labelId, defaultText) {
+        const btn = document.getElementById(btnId);
+        const label = document.getElementById(labelId);
+        if (!btn || !label) return;
+        btn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          }
+          label.textContent = 'Copied';
+          setTimeout(function () {
+            label.textContent = defaultText;
+          }, 1800);
+        });
+      }
+
+      wireCopy('hero-copy-email', 'hero-copy-label', 'Copy email address');
+      wireCopy('contact-copy-email', 'contact-copy-label', 'Copy');
+
+      const filterBtns = document.querySelectorAll('.project-filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (other) {
+            const isSelected = other === btn;
+            other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              other.classList.remove('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+              other.classList.add('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-primary', 'dark:border-dark-primary');
+            } else {
+              other.classList.remove('bg-light-primary-container', 'dark:bg-dark-primary-container', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-primary', 'dark:border-dark-primary');
+              other.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            }
+          });
+
+          projectCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (target === 'all' || cat === target) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('contact-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.removeAttribute('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
