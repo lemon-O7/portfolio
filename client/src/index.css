@@ -1,29 +1,36 @@
 :root {
-  --bg-ground: #f5f4f0;
-  --bg-surface: #ffffff;
-  --bg-well: #eceae3;
-  --bg-signal-soft: #fdf3ec;
+  color-scheme: dark;
 
-  --ink-primary: #141517;
-  --ink-secondary: #4b4e54;
-  --ink-muted: #5c5f66;
-  --ink-on-accent: #ffffff;
+  --bg-ground: #0e0e10;
+  --bg-surface: #1b1b1d;
+  --bg-elevated: #1f1f21;
+  --bg-well: #131315;
+  --bg-primary-container: #162238;
+  --bg-signal-soft: #2f1f02;
 
-  --accent: #1b4dff;
-  --accent-hover: #123cd6;
-  --accent-tint: rgba(27, 77, 255, 0.08);
-  --signal-amber: #9a4109;
-  --signal-amber-border: rgba(154, 65, 9, 0.28);
+  --ink-primary: #e4e2e4;
+  --ink-secondary: #c5c6cd;
+  --ink-muted: #8f9097;
+  --ink-on-accent: #253047;
+  --ink-inverse: #303032;
 
-  --line-subtle: #d5d2ca;
-  --line-strong: #b8b4aa;
+  --accent: #bbc6e3;
+  --accent-hover: #d3dcf2;
+  --accent-tint: rgba(187, 198, 227, 0.12);
+  --inverse-surface: #e4e2e4;
 
-  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --signal-amber: #e0c296;
+  --signal-amber-border: rgba(224, 194, 150, 0.32);
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-sheet: 0 1px 2px rgba(20, 21, 23, 0.04), 0 12px 32px -12px rgba(20, 21, 23, 0.1);
+  --line-subtle: #2a2a2c;
+  --line-strong: #45474d;
+
+  --font-display: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Alata', 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 40px -16px rgba(0, 0, 0, 0.65);
 }
 
 *,
@@ -82,7 +89,6 @@ pre {
   margin: 0;
 }
 
-/* Custom scrollbar aligned with drafting-paper palette */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;

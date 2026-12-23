@@ -119,19 +119,20 @@
 
 .btn-submit {
   padding: 11px 20px;
-  background-color: var(--accent);
-  color: var(--ink-on-accent);
-  border: 1px solid var(--accent);
-  border-radius: 6px;
+  background-color: var(--inverse-surface);
+  color: var(--ink-inverse);
+  border: 1px solid var(--inverse-surface);
+  border-radius: 4px;
   font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out-expo);
+  transition: background-color 120ms var(--ease-out-expo), border-color 120ms var(--ease-out-expo), color 120ms var(--ease-out-expo);
 }
 
 .btn-submit:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
 }
 
 .form-note {

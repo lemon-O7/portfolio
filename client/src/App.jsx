@@ -40,12 +40,12 @@ function App() {
         socialItems={SOCIAL_ITEMS}
         displaySocials
         displayItemNumbering={false}
-        menuButtonColor="#141517"
-        openMenuButtonColor="#141517"
+        menuButtonColor="#E4E2E4"
+        openMenuButtonColor="#E4E2E4"
         changeMenuColorOnOpen={false}
-        colors={['#DCE5FF', '#1B4DFF']}
+        colors={['#162238', '#BBC6E3']}
         logoUrl={markLogo}
-        accentColor="#1B4DFF"
+        accentColor="#BBC6E3"
       />
 
       <main id="main-content" className="portfolio-main">
@@ -60,8 +60,8 @@ function App() {
             fontWeight={600}
             letterSpacing={1}
             separator="/"
-            color="#141517"
-            separatorColor="#1B4DFF"
+            color="#E4E2E4"
+            separatorColor="#BBC6E3"
             edgeFade={0.18}
             scrollBoost={0.35}
             pauseOnHover

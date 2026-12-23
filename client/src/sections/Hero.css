@@ -1,21 +1,26 @@
 .hero {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
   padding: 88px 0 64px;
   border-bottom: 1px solid var(--line-subtle);
 }
 
 .hero-ascii-backdrop {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: 0;
   pointer-events: none;
-  mask-image: radial-gradient(ellipse 85% 90% at 72% 45%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 72% 45%, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
 }
 
 .hero-grid {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 48px;
@@ -57,19 +62,24 @@
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  background-color: var(--accent);
-  color: var(--ink-on-accent);
+  background-color: var(--inverse-surface);
+  color: var(--ink-inverse);
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 6px;
-  border: 1px solid var(--accent);
-  transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+  border-radius: 4px;
+  border: 1px solid var(--inverse-surface);
+  transition:
+    background-color 120ms var(--ease-out-expo),
+    border-color 120ms var(--ease-out-expo),
+    color 120ms var(--ease-out-expo),
+    transform 120ms var(--ease-out-expo);
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
 }
 
 .btn-primary:active {
@@ -140,9 +150,11 @@
 
 /* Recruiter Snapshot Sheet */
 .recruiter-sheet {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--line-subtle);
-  border-radius: 10px;
+  background-color: rgba(22, 34, 56, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
   box-shadow: var(--shadow-sheet);
   overflow: hidden;
 }
@@ -166,7 +178,7 @@
 .sheet-status {
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--accent);
+  color: white;
   background-color: var(--accent-tint);
   padding: 4px 10px;
   border-radius: 999px;
@@ -211,8 +223,8 @@
 
 .sheet-index {
   padding: 16px 20px 18px;
-  background-color: #faf9f6;
-  border-top: 1px solid var(--line-subtle);
+  background-color: rgba(19, 19, 21, 0.78);
+  border-top: 1px solid var(--line-strong);
 }
 
 .sheet-index-title {

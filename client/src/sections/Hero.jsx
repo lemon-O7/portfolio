@@ -9,19 +9,21 @@ export function Hero() {
     <section id="top" className="hero" aria-labelledby="hero-heading">
       <div className="hero-ascii-backdrop" aria-hidden="true">
         <GradientASCII
-          colors={['#1B4DFF', '#6B8CFF', '#DCE5FF', '#F5F4F0']}
-          shape="rise"
+          colors={['#162238', '#45474D', '#7E89A4', '#BBC6E3']}
+          shape="pinch"
+          scale={1.85}
+          softness={0.85}
           characters=" =+xX0S8#@"
           cellSize={18}
-          density={0.78}
-          glyphOpacity={0.28}
+          density={0.84}
+          glyphOpacity={0.5}
           gradientOpacity={0.34}
-          glow={0.1}
+          glow={0.18}
           speed={0.65}
-          grain={0.04}
+          grain={0.05}
           variation={3}
-          lightMode
-          fontFamily='"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+          lightMode={false}
+          fontFamily='"Red Hat Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
         />
       </div>
 
