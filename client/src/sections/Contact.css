@@ -1,0 +1,171 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-info {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.contact-subheading {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.contact-copy {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.contact-channel-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line-subtle);
+  background-color: var(--bg-ground);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  text-decoration: none;
+  width: 100%;
+  justify-content: space-between;
+  transition: border-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
+}
+
+.channel-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.contact-form {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink-primary);
+  background-color: var(--bg-ground);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  transition: border-color 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  background-color: var(--bg-surface);
+  border-color: var(--accent);
+}
+
+.form-field input[aria-invalid='true'],
+.form-field textarea[aria-invalid='true'] {
+  border-color: var(--signal-amber);
+}
+
+.field-error {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--signal-amber);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.btn-submit {
+  padding: 11px 20px;
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out-expo);
+}
+
+.btn-submit:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.form-note {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.form-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: var(--accent-tint);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.form-success svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 820px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-info,
+  .contact-form {
+    padding: 20px 18px;
+  }
+}

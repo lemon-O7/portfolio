@@ -1,0 +1,118 @@
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.project-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: 10px;
+  padding: 24px 26px;
+  transition: border-color 180ms var(--ease-out-expo);
+}
+
+.project-card:hover {
+  border-color: var(--line-strong);
+}
+
+.project-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.project-context {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  text-decoration: none;
+}
+
+.project-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.link-placeholder {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--signal-amber);
+  background-color: var(--bg-signal-soft);
+  border: 1px dashed var(--signal-amber-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.project-summary {
+  margin-top: 14px;
+  max-width: 72ch;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.project-highlights {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.project-stack {
+  margin: 18px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line-subtle);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-tag {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  background-color: var(--bg-well);
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    padding: 20px 18px;
+  }
+}

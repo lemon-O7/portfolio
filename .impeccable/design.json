@@ -1,0 +1,22 @@
+{
+  "world": "swiss-field-manual",
+  "mode": "experience",
+  "tokens": {
+    "colors": {
+      "bgGround": "#F5F4F0",
+      "bgSurface": "#FFFFFF",
+      "bgWell": "#ECEAE3",
+      "inkPrimary": "#141517",
+      "inkSecondary": "#4B4E54",
+      "inkMuted": "#5C5F66",
+      "accent": "#1B4DFF",
+      "signalAmber": "#9A4109",
+      "lineSubtle": "#D5D2CA"
+    },
+    "typography": {
+      "display": "Bricolage Grotesque",
+      "sans": "Public Sans",
+      "mono": "JetBrains Mono"
+    }
+  }
+}
