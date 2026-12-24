@@ -3,30 +3,48 @@ import { PROFILE } from '../data/profile';
 import { ArrowUpRightIcon, CheckCircleIcon, MailIcon } from '../components/Icons';
 import './Contact.css';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
 const INITIAL_FORM = {
   name: '',
   email: '',
   message: '',
+  website: '',
 };
 
 export function Contact() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   const validate = (values) => {
     const nextErrors = {};
-    if (!values.name.trim()) {
+    const name = values.name.trim();
+    const email = values.email.trim();
+    const message = values.message.trim();
+
+    if (!name) {
       nextErrors.name = 'Please enter your name.';
+    } else if (name.length > 100) {
+      nextErrors.name = 'Name must be 100 characters or fewer.';
     }
-    if (!values.email.trim()) {
+
+    if (!email) {
       nextErrors.email = 'Please enter your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    } else if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (values.message.trim().length < 10) {
+
+    if (!message) {
+      nextErrors.message = 'Please enter a message.';
+    } else if (message.length < 10) {
       nextErrors.message = 'Please enter a message of at least 10 characters.';
+    } else if (message.length > 2000) {
+      nextErrors.message = 'Message must be 2000 characters or fewer.';
     }
+
     return nextErrors;
   };
 
@@ -36,12 +54,15 @@ export function Contact() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
-    if (submitted) {
-      setSubmitted(false);
+    if (submitMessage) {
+      setSubmitMessage('');
+    }
+    if (submitError) {
+      setSubmitError('');
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     const validationErrors = validate(form);
     if (Object.keys(validationErrors).length > 0) {
@@ -50,8 +71,43 @@ export function Contact() {
     }
 
     setErrors({});
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
+    setSubmitMessage('');
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+          website: form.website,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        if (data?.fields && typeof data.fields === 'object') {
+          setErrors(data.fields);
+        }
+        setSubmitError(data?.error || 'Could not send message. Please try again.');
+        return;
+      }
+
+      setSubmitMessage(data?.message || 'Message received. Thank you for reaching out.');
+      setForm(INITIAL_FORM);
+    } catch {
+      setSubmitError(
+        `Unable to reach the server. You can email directly at ${PROFILE.contact.email}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -105,6 +161,19 @@ export function Contact() {
         </div>
 
         <form className="contact-form" onSubmit={handleSubmit} noValidate>
+          <div className="honeypot-field" aria-hidden="true">
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={form.website}
+              onChange={handleChange}
+            />
+          </div>
+
           <div className="form-field">
             <label htmlFor="contact-name">Name</label>
             <input
@@ -112,6 +181,7 @@ export function Contact() {
               name="name"
               type="text"
               autoComplete="name"
+              maxLength={100}
               value={form.name}
               onChange={handleChange}
               aria-invalid={Boolean(errors.name)}
@@ -133,6 +203,7 @@ export function Contact() {
               name="email"
               type="email"
               autoComplete="email"
+              maxLength={254}
               value={form.email}
               onChange={handleChange}
               aria-invalid={Boolean(errors.email)}
@@ -153,6 +224,7 @@ export function Contact() {
               id="contact-message"
               name="message"
               rows={4}
+              maxLength={2000}
               value={form.message}
               onChange={handleChange}
               aria-invalid={Boolean(errors.message)}
@@ -168,21 +240,24 @@ export function Contact() {
           </div>
 
           <div className="form-actions">
-            <button type="submit" className="btn-submit">
-              Send Message
+            <button type="submit" className="btn-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Send Message'}
             </button>
             <span className="form-note">
-              Frontend validation active (API integration in Milestone 2).
+              Messages are sent directly via <code>POST /api/contact</code>.
             </span>
           </div>
 
-          {submitted && (
+          {submitError && (
+            <div className="form-error" role="alert">
+              <span>{submitError}</span>
+            </div>
+          )}
+
+          {submitMessage && (
             <div className="form-success" role="status">
               <CheckCircleIcon />
-              <span>
-                Message validated locally. In Milestone 2, this will submit directly to{' '}
-                <code>POST /api/contact</code>.
-              </span>
+              <span>{submitMessage}</span>
             </div>
           )}
         </form>

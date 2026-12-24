@@ -1,8 +1,54 @@
+import { useEffect, useState } from 'react';
 import { PROJECTS } from '../data/projects';
 import { ArrowUpRightIcon } from '../components/Icons';
 import './Projects.css';
 
-export function Projects({ projects = PROJECTS }) {
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
+function normalizeProject(item) {
+  return {
+    id: item.slug || item.id,
+    order: item.order,
+    title: item.title,
+    context: item.context || '',
+    summary: item.summary,
+    highlights: Array.isArray(item.highlights) ? item.highlights : [],
+    stack: Array.isArray(item.tech) ? item.tech : Array.isArray(item.stack) ? item.stack : [],
+    repoUrl: item.githubUrl ?? item.repoUrl ?? null,
+    demoUrl: item.liveUrl ?? item.demoUrl ?? null,
+    image: item.image ?? null,
+  };
+}
+
+export function Projects({ projects: initialProjects = PROJECTS }) {
+  const [projects, setProjects] = useState(initialProjects);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadProjects() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/projects`, {
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+
+        const data = await response.json();
+        if (Array.isArray(data?.projects) && data.projects.length > 0) {
+          setProjects(data.projects.map(normalizeProject));
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          // Keep local fallback projects when backend is unreachable
+        }
+      }
+    }
+
+    loadProjects();
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <section id="projects" className="section-block" aria-labelledby="projects-heading">
       <div className="section-header">
@@ -24,7 +70,7 @@ export function Projects({ projects = PROJECTS }) {
             <div className="project-header">
               <div>
                 <h3 className="project-title">{project.title}</h3>
-                <p className="project-context">{project.context}</p>
+                {project.context && <p className="project-context">{project.context}</p>}
               </div>
 
               <div className="project-links">
