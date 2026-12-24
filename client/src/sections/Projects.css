@@ -4,12 +4,6 @@
   gap: 20px;
 }
 
-.projects-status {
-  margin: -10px 0 16px;
-  color: var(--ink-secondary);
-  font-size: 0.85rem;
-}
-
 .project-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--line-subtle);
