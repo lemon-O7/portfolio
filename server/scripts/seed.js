@@ -2,12 +2,6 @@ import 'dotenv/config';
 import mongoose from 'mongoose';
 import { PROJECTS } from '../../client/src/data/projects.js';
 import { Project } from '../models/Project.js';
-import dns from "node:dns";
-
-// inside your connect function, just above mongoose.connect
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
-console.log("DNS servers:", dns.getServers());
-await mongoose.connect(process.env.MONGODB_URI);
 async function seed() {
   const uri = process.env.MONGODB_URI?.trim();
 
@@ -18,8 +12,6 @@ async function seed() {
 
   try {
     await mongoose.connect(uri, { serverSelectionTimeoutMS: 8000 });
-    console.log('Connected to MongoDB Atlas for seeding...');
-
     const operations = PROJECTS.map((item) => ({
       updateOne: {
         filter: { slug: item.id },
@@ -41,10 +33,7 @@ async function seed() {
       },
     }));
 
-    const result = await Project.bulkWrite(operations, { ordered: true });
-    console.log(
-      `Seed complete: ${result.upsertedCount} inserted, ${result.modifiedCount} updated, ${result.matchedCount} matched.`
-    );
+    await Project.bulkWrite(operations, { ordered: true });
   } catch (error) {
     console.error('Seed failed:', error.message);
     process.exitCode = 1;

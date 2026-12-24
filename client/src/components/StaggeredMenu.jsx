@@ -308,29 +308,57 @@ export const StaggeredMenu = ({
     const target = !openRef.current;
     openRef.current = target;
     setOpen(target);
-    if (target) {
-      onMenuOpen?.();
+    if (target) onMenuOpen?.();
+    else onMenuClose?.();
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (reduceMotion && panelRef.current) {
+      const offscreen = position === 'left' ? -100 : 100;
+      gsap.set([...preLayerElsRef.current, panelRef.current], { xPercent: target ? 0 : offscreen });
+      if (iconRef.current) gsap.set(iconRef.current, { rotate: target ? 225 : 0 });
+      if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: target ? openMenuButtonColor : menuButtonColor });
+    } else if (target) {
       playOpen();
     } else {
-      onMenuClose?.();
       playClose();
     }
-    animateIcon(target);
-    animateColor(target);
-    animateText(target);
-  }, [playOpen, playClose, animateIcon, animateColor, animateText, onMenuOpen, onMenuClose]);
+    if (!reduceMotion) {
+      animateIcon(target);
+      animateColor(target);
+      animateText(target);
+    }
+  }, [playOpen, playClose, animateIcon, animateColor, animateText, onMenuOpen, onMenuClose, position, openMenuButtonColor, menuButtonColor]);
 
   const closeMenu = useCallback(() => {
     if (openRef.current) {
       openRef.current = false;
       setOpen(false);
       onMenuClose?.();
-      playClose();
-      animateIcon(false);
-      animateColor(false);
-      animateText(false);
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      if (reduceMotion && panelRef.current) {
+        const offscreen = position === 'left' ? -100 : 100;
+        gsap.set([...preLayerElsRef.current, panelRef.current], { xPercent: offscreen });
+        if (iconRef.current) gsap.set(iconRef.current, { rotate: 0 });
+        if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
+      } else {
+        playClose();
+        animateIcon(false);
+        animateColor(false);
+        animateText(false);
+      }
     }
-  }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
+  }, [playClose, animateIcon, animateColor, animateText, onMenuClose, position, menuButtonColor]);
+
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        toggleBtnRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open, closeMenu]);
 
   React.useEffect(() => {
     if (!closeOnClickAway || !open) return;
@@ -406,7 +434,7 @@ export const StaggeredMenu = ({
         </button>
       </header>
 
-      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open}>
+      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open} inert={!open}>
         <div className="sm-panel-inner">
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
             {items && items.length ? (

@@ -50,6 +50,7 @@
   width: 100%;
   justify-content: space-between;
   transition: border-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
+  overflow-wrap: anywhere;
 }
 
 .channel-link:hover {

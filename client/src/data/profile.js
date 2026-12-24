@@ -14,7 +14,6 @@ export const PROFILE = {
     email: 'upadhyaysarthak2007@gmail.com',
     github: 'https://github.com/lemon-O7',
     linkedin: 'https://www.linkedin.com/in/sarthakupad',
-    resumeUrl: null, // [Placeholder: Add hosted Resume PDF URL]
   },
 };
 

@@ -44,21 +44,6 @@ export function Hero() {
               <MailIcon />
               <span>Get in Touch</span>
             </a>
-            {PROFILE.contact.resumeUrl ? (
-              <a
-                href={PROFILE.contact.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-ghost"
-              >
-                <span>Resume (PDF)</span>
-                <ArrowUpRightIcon />
-              </a>
-            ) : (
-              <span className="resume-placeholder" title="Add resumeUrl in src/data/profile.js">
-                Resume PDF: [Placeholder]
-              </span>
-            )}
           </div>
 
           <ul className="hero-links" aria-label="Direct profile links">

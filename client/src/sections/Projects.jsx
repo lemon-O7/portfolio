@@ -22,6 +22,7 @@ function normalizeProject(item) {
 
 export function Projects({ projects: initialProjects = PROJECTS }) {
   const [projects, setProjects] = useState(initialProjects);
+  const [loadState, setLoadState] = useState('loading');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,15 +32,16 @@ export function Projects({ projects: initialProjects = PROJECTS }) {
         const response = await fetch(`${API_BASE_URL}/api/projects`, {
           signal: controller.signal,
         });
-        if (!response.ok) return;
+        if (!response.ok) throw new Error('Projects request failed.');
 
         const data = await response.json();
         if (Array.isArray(data?.projects) && data.projects.length > 0) {
           setProjects(data.projects.map(normalizeProject));
         }
+        setLoadState('ready');
       } catch (error) {
         if (error.name !== 'AbortError') {
-          // Keep local fallback projects when backend is unreachable
+          setLoadState('fallback');
         }
       }
     }
@@ -59,6 +61,13 @@ export function Projects({ projects: initialProjects = PROJECTS }) {
           Selected full-stack, agentic AI, NLP, and machine learning projects.
         </p>
       </div>
+
+      {loadState === 'loading' && <p className="projects-status" role="status">Checking for updated projects…</p>}
+      {loadState === 'fallback' && (
+        <p className="projects-status" role="status">
+          Showing the saved project list. Live project updates are temporarily unavailable.
+        </p>
+      )}
 
       <div className="projects-list">
         {projects.map((project) => (
