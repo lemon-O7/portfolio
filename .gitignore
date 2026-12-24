@@ -1,0 +1,9 @@
+# dependencies, builds, secrets
+node_modules/
+dist/
+.env
+
+.agent/
+.impeccable/
+PRODUCT.md
+DESIGN.md
